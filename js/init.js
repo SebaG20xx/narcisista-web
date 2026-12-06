@@ -1,7 +1,8 @@
 // La web de desarrollo (9090) usa la API de desarrollo (8090)
 // y la de produccion (9091) usa la API de produccion (8091).
 const PUERTO_API = globalThis.location.port === "9091" ? "8091" : "8090";
-const URL_API = "http://" + globalThis.location.hostname + ":" + PUERTO_API;
+// Usa el mismo protocolo con que se abrio la pagina
+const URL_API = globalThis.location.protocol + "//" + globalThis.location.hostname + ":" + PUERTO_API;
 
 function mostrar(idDiv, texto, esError) {
     const div = document.getElementById(idDiv);
@@ -24,14 +25,15 @@ async function consultar(ruta, idDiv, armarTexto) {
 
 function verificar() {
     const numero = document.getElementById("numero-txt").value;
-    consultar("/verificar?numero=" + encodeURIComponent(numero), "resultado-div", (r) =>
+    // consultar() ya maneja sus errores; void indica que la promesa se ignora a proposito
+    void consultar("/verificar?numero=" + encodeURIComponent(numero), "resultado-div", (r) =>
         r.numero + (r.narcisista ? " SÍ" : " NO") + " es narcisista (suma de sus dígitos elevados a "
         + r.digitos + " = " + r.suma + ")");
 }
 
 function listar() {
     const hasta = document.getElementById("hasta-txt").value;
-    consultar("/listar?hasta=" + encodeURIComponent(hasta), "lista-div", (lista) =>
+    void consultar("/listar?hasta=" + encodeURIComponent(hasta), "lista-div", (lista) =>
         "Narcisistas hasta " + hasta + ": " + lista.join(", "));
 }
 

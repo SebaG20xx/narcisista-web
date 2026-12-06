@@ -6,4 +6,4 @@ services:
       context: .
       dockerfile: ./Dockerfile
     ports:
-      - "${PUERTO}:80"
+      - "${PUERTO}:8080"
